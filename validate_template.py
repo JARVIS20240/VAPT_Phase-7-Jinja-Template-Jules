@@ -15,7 +15,7 @@ def validate_docx(docx_path):
     text_content = re.sub(r'<[^>]+>', '', xml_content)
 
     static_placeholders = [
-        "[Client Name]", "[Assessment Start Date]", "Penetration Test Type"
+        "[Client Name]", "[Assessment Start Date]"
     ]
 
     for p in static_placeholders:
@@ -36,19 +36,32 @@ def validate_docx(docx_path):
     vars = set(re.findall(r'\{\{\s*([a-zA-Z0-9_\.]+)\s*\}\}', clean_jinja))
     vars.update(re.findall(r'\{%\s*for\s+[a-zA-Z0-9_]+\s+in\s+([a-zA-Z0-9_\.]+)\s*%\}', clean_jinja))
 
-    locals = ['pt', 'finding', 'exclusion', 'allowance', 'activity', 'category', 'obs', 'ref', 'img']
+    locals = ['pt', 'finding', 'exclusion', 'allowance', 'activity', 'category', 'obs', 'ref', 'img', 'appendix', 'excl', 'allow', 'act', 'cat']
+    report_vars = [
+        'company_name', 'report_title', 'report_date_month', 'report_date_year',
+        'project_code', 'report_version', 'client_name', 'lead_tester_name',
+        'lead_tester_title', 'lead_tester_email', 'assessment_start_date',
+        'assessment_end_date', 'testing_duration', 'penetration_tests', 'appendices'
+    ]
+
     non_report_vars = []
     for v in vars:
-        root = v.split('.')[0]
-        if root not in locals and root != 'report':
-            non_report_vars.append(v)
+        # handle filters / logic that might remain attached to var names
+        v_clean = re.sub(r'\[.*\]', '', v).split('|')[0]
+        root = v_clean.split('.')[0]
+
+        if root not in locals and root not in report_vars:
+            if not root.startswith('loop'):
+                non_report_vars.append(v)
 
     if non_report_vars:
-        print(f"WARNING: Found unexpected root variables: {non_report_vars}")
+        print(f"WARNING: Found unexpected root variables not matching schema: {non_report_vars}")
+    else:
+        print("SUCCESS: All root variables match expected schema or local loop contexts.")
 
     print("Validation completed.")
     return True
 
 if __name__ == "__main__":
-    if not validate_docx("/app/certin_olpst.docx"):
+    if not validate_docx("/app/VAPT_Template.docx"):
         sys.exit(1)
