@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VAPT Report Preview</title>
+    <link rel="stylesheet" href="preview.css">
+    <style>
+        /* Specific dynamic color mappings used in template context */
+        {% for pt in report.penetration_tests %}
+        {% for finding in pt.findings %}
+        /* Example if backend provides raw hex colors, we can inline them.
+           But usually we just map to classes. */
+        {% endfor %}
+        {% endfor %}
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="page">
+        <div class="header">Confidential</div>
+        <div class="cover-page">
+            {% if report.generated_assets.company_logo %}
+            <img class="cover-logo" src="{{ report.generated_assets.company_logo }}" alt="Company Logo">
+            {% endif %}
+            <div class="cover-title">{{ report.metadata.title|default("Security Assessment Findings Report") }}</div>
+            <div class="cover-subtitle">{{ report.client.name }}</div>
+            <div class="cover-details">
+                <p><strong>Date:</strong> {{ report.metadata.date_issued }}</p>
+                <p><strong>Project:</strong> {{ report.metadata.project_code }}</p>
+                <p><strong>Version:</strong> {{ report.metadata.version }}</p>
+            </div>
+        </div>
+        <div class="footer">Page 1</div>
+    </div>
+
+    <!-- Confidentiality Statement -->
+    <div class="page">
+        <div class="header">Confidential</div>
+        <h2>Confidentiality Statement</h2>
+        <p>This document is the exclusive and confidential property of {{ report.client.name }} and {{ report.company.name }}. It contains proprietary and sensitive information intended solely for authorized use. Any duplication, distribution, disclosure, or use of this document, in whole or in part, in any form or by any means, is strictly prohibited without the prior written consent of both {{ report.client.name }} and {{ report.company.name }}.</p>
+        <p>{{ report.client.name }} may provide this document to auditors or regulatory bodies under applicable non-disclosure agreements for the purpose of demonstrating compliance with penetration testing and security assessment requirements.</p>
+
+        <h2>Disclaimer</h2>
+        <p>This penetration test represents a point-in-time assessment based on the systems and information available during the engagement period. Due to the limited assessment timeframe, not all security controls could be evaluated comprehensively.</p>
+
+        <h2>Contact Information</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Title</th>
+                <th>Contact Information</th>
+            </tr>
+            <tr>
+                <td>{{ report.client.name }}</td>
+                <td>{{ report.client.contact_name }}</td>
+                <td>{{ report.client.contact_title }}<br>Email: {{ report.client.contact_email }}</td>
+            </tr>
+            <tr>
+                <td>{{ report.company.name }}</td>
+                <td>{{ report.company.contact_name }}</td>
+                <td>{{ report.company.contact_title }}<br>Email: {{ report.company.contact_email }}</td>
+            </tr>
+        </table>
+        <div class="footer">Page 2</div>
+    </div>
+
+    <!-- Overall Assessment Overview -->
+    <div class="page">
+        <div class="header">Confidential</div>
+        <h2>Assessment Overview</h2>
+        <p>From {{ report.metadata.start_date }} to {{ report.metadata.end_date }}, {{ report.client.name }} engaged {{ report.company.name }} to evaluate the security posture of its infrastructure against current industry best practices.</p>
+
+        {% if report.generated_assets.lifecycle_image %}
+        <div class="chart-container">
+            <img src="{{ report.generated_assets.lifecycle_image }}" alt="Penetration Testing Lifecycle">
+        </div>
+        {% endif %}
+
+        <h2>Finding Severity Ratings</h2>
+        <table>
+            <tr>
+                <th>Severity</th>
+                <th>CVSS V3 Score Range</th>
+                <th>Definition</th>
+            </tr>
+            <tr>
+                <td class="bg-critical">Critical</td>
+                <td>9.0-10.0</td>
+                <td>Exploitation is straightforward and usually results in system-level compromise...</td>
+            </tr>
+            <tr>
+                <td class="bg-high">High</td>
+                <td>7.0-8.9</td>
+                <td>Exploitation is more difficult but could cause elevated privileges...</td>
+            </tr>
+            <tr>
+                <td class="bg-medium">Moderate</td>
+                <td>4.0-6.9</td>
+                <td>Vulnerabilities exist but are not exploitable or require extra steps...</td>
+            </tr>
+            <tr>
+                <td class="bg-low">Low</td>
+                <td>0.1-3.9</td>
+                <td>Vulnerabilities are non-exploitable but would reduce an organization’s attack surface...</td>
+            </tr>
+            <tr>
+                <td class="bg-info">Informational</td>
+                <td>N/A</td>
+                <td>No vulnerability exists. Additional information is provided...</td>
+            </tr>
+        </table>
+        <div class="footer">Page 3</div>
+    </div>
+
+    <!-- Penetration Test Loops -->
+    {% for pt in report.penetration_tests %}
+    <div class="page">
+        <div class="header">Confidential</div>
+        <h1>{{ pt.type }}</h1>
+
+        <h2>Scope</h2>
+        <p><strong>Target Scope:</strong> {{ pt.scope.target_scope }}</p>
+        <p><strong>Network Range:</strong> {{ pt.scope.network_range }}</p>
+
+        <h3>Scope Exclusions</h3>
+        <ul>
+            {% for exclusion in pt.scope.exclusions %}
+            <li>{{ exclusion }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Client Allowances</h3>
+        <ul>
+            {% for allowance in pt.scope.allowances %}
+            <li>{{ allowance }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Executive Summary</h2>
+        <p><strong>Testing Duration:</strong> {{ report.metadata.testing_duration }}</p>
+
+        <h3>Testing Activities</h3>
+        <ul>
+            {% for activity in pt.executive_summary.testing_activities %}
+            <li>{{ activity }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Finding Categories</h3>
+        <ul>
+            {% for category in pt.executive_summary.finding_categories %}
+            <li>{{ category }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Additional Observations</h3>
+        <ul>
+            {% for obs in pt.executive_summary.observations %}
+            <li>{{ obs }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Vulnerability Summary -->
+    <div class="page">
+        <div class="header">Confidential</div>
+        <h2>Vulnerability Summary & Report Card - {{ pt.type }}</h2>
+
+        <table>
+            <tr>
+                <td class="bg-critical">{{ pt.severity_counts.critical }}</td>
+                <td class="bg-high">{{ pt.severity_counts.high }}</td>
+                <td class="bg-medium">{{ pt.severity_counts.medium }}</td>
+                <td class="bg-low">{{ pt.severity_counts.low }}</td>
+                <td class="bg-info">{{ pt.severity_counts.informational }}</td>
+            </tr>
+            <tr>
+                <td>Critical</td>
+                <td>High</td>
+                <td>Medium</td>
+                <td>Low</td>
+                <td>Informational</td>
+            </tr>
+        </table>
+
+        {% if pt.severity_chart %}
+        <div class="chart-container">
+            <img src="{{ pt.severity_chart }}" alt="Severity Chart">
+        </div>
+        {% endif %}
+
+        <h2>Finding Summary</h2>
+        <table>
+            <tr>
+                <th>Finding ID</th>
+                <th>Finding Name</th>
+                <th>Severity</th>
+                <th>Status</th>
+            </tr>
+            {% for finding in pt.findings %}
+            <tr>
+                <td>{{ finding.id }}</td>
+                <td>{{ finding.title }}</td>
+                <td style="background-color: {{ finding.severity_color }}; color: #fff;">{{ finding.severity }}</td>
+                <td style="background-color: {{ finding.status_color }}; color: #fff;">{{ finding.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Technical Findings -->
+    {% for finding in pt.findings %}
+    <div class="page">
+        <div class="header">Confidential</div>
+        <h2 style="background-color: {{ finding.severity_color }}; color: white; padding: 10px;">{{ finding.id }}: {{ finding.title }}</h2>
+
+        <table class="finding-table">
+            <tr>
+                <th>Description</th>
+                <td>{{ finding.description }}<br><br><strong>Impact:</strong><br>{{ finding.impact }}</td>
+            </tr>
+            <tr>
+                <th>Affected Endpoint / URL / Port</th>
+                <td>{{ finding.endpoint }}</td>
+            </tr>
+            <tr>
+                <th>Severity</th>
+                <td style="background-color: {{ finding.severity_color }}; color: white;">{{ finding.severity }}</td>
+            </tr>
+            <tr>
+                <th>CVSS Score</th>
+                <td>{{ finding.cvss_score }} ({{ finding.cvss_vector }})</td>
+            </tr>
+            <tr>
+                <th>CVE/CWE</th>
+                <td>
+                    {% if finding.cve %}CVE: {{ finding.cve }} {% endif %}
+                    {% if finding.cwe %}CWE: {{ finding.cwe }}{% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Remediation</th>
+                <td>{{ finding.remediation }}</td>
+            </tr>
+            <tr>
+                <th>References</th>
+                <td>
+                    <ul>
+                        {% for ref in finding.references %}
+                        <li>{{ ref }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+        </table>
+
+        {% if finding.proof_images %}
+        <h3>Proof of Concept</h3>
+        <div class="screenshot-gallery">
+            {% for img in finding.proof_images %}
+            <div class="screenshot">
+                <img src="{{ img.image }}" alt="Screenshot">
+                <div class="screenshot-caption">{{ img.caption }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    {% endfor %}
+    <!-- End PT Loops -->
+
+</body>
+</html>
