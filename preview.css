@@ -115,7 +115,7 @@ li {
     text-align: justify;
 }
 
-/* Tables */
+/* Base Tables */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -138,6 +138,21 @@ th {
     background-color: #D9D9D9;
     font-weight: bold;
 }
+
+/* Semantic Tables */
+.contact-table th, .contact-table td {
+    border: 1pt solid #000;
+}
+
+.severity-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.finding-summary-table td, .finding-summary-table th {
+    border: 1pt solid #000;
+}
+
 .finding-table th {
     width: 30%;
     background-color: #D9D9D9; /* Matching exact Word shading for finding rows */
@@ -147,12 +162,23 @@ th {
     width: 70%;
 }
 
+.scope-table th, .scope-table td {
+    border: 1pt solid #000;
+}
+
+/* Finding Header Specific Styling */
+.finding-header {
+    padding: 6pt;
+    color: white !important;
+}
+
 /* Severity Colors matching DOCX exactly */
 .bg-critical { background-color: #C00000 !important; color: white !important; }
 .bg-high { background-color: #FF0000 !important; color: white !important; }
 .bg-medium { background-color: #FFC000 !important; color: black !important; }
 .bg-low { background-color: #00B050 !important; color: white !important; }
-.bg-informational { background-color: #0070C0 !important; color: white !important; }
+.bg-info { background-color: #0070C0 !important; color: white !important; } /* mapped to 'info' because JSON schema has 'info' */
+.bg-informational { background-color: #0070C0 !important; color: white !important; } /* mapped to 'informational' string from finding.severity */
 
 /* Screenshots */
 .screenshot-gallery {
@@ -171,14 +197,6 @@ th {
     text-align: center;
     font-size: 10pt;
     margin-top: 4pt;
-}
-.chart-container {
-    text-align: center;
-    margin: 12pt 0;
-}
-.chart-container img {
-    max-width: 15cm;
-    height: auto;
 }
 
 /* Print Overrides */

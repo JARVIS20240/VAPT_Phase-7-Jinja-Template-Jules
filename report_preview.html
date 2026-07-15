@@ -36,7 +36,7 @@
         <p>CSU prioritized identifying vulnerabilities and weaknesses that could pose the highest risk to the organization. Regular security assessments are recommended to help maintain and improve the overall security posture.</p>
 
         <h2>Contact Information</h2>
-        <table>
+        <table class="contact-table">
             <tr>
                 <th>Name</th>
                 <th>Title</th>
@@ -75,7 +75,7 @@
 
         <h2>Finding Severity Ratings</h2>
         <p>The following table defines levels of severity and corresponding CVSS score range that are used throughout the document to assess vulnerability and risk impact.</p>
-        <table>
+        <table class="severity-table">
             <tr>
                 <th>Severity</th>
                 <th>CVSS V3 Score Range</th>
@@ -114,7 +114,7 @@
     <div class="page">
         <div class="header">Scope</div>
         <h2>Scope</h2>
-        <table>
+        <table class="scope-table">
             <tr>
                 <th>Assessment</th>
                 <th>Details</th>
@@ -195,63 +195,38 @@
         <h2>Vulnerability Summary & Report Card</h2>
         <p>The following tables illustrate the vulnerabilities found by impact and recommended remediations:</p>
         <p>Penetration Test Type</p>
-        <table>
+        <table class="severity-table">
             <tr>
-                <td class="bg-critical" style="text-align:center;">{{ pt.severity_counts.critical }}</td>
-                <td class="bg-high" style="text-align:center;">{{ pt.severity_counts.high }}</td>
-                <td class="bg-medium" style="text-align:center;">{{ pt.severity_counts.medium }}</td>
-                <td class="bg-low" style="text-align:center;">{{ pt.severity_counts.low }}</td>
-                <td class="bg-informational" style="text-align:center;">{{ pt.severity_counts.info }}</td>
+                <td class="bg-critical">{{ pt.severity_counts.critical }}</td>
+                <td class="bg-high" >{{ pt.severity_counts.high }}</td>
+                <td class="bg-medium" >{{ pt.severity_counts.medium }}</td>
+                <td class="bg-low" >{{ pt.severity_counts.low }}</td>
+                <td class="bg-informational" >{{ pt.severity_counts.info }}</td>
             </tr>
             <tr>
-                <td style="text-align:center;">Critical</td>
-                <td style="text-align:center;">High</td>
-                <td style="text-align:center;">Medium</td>
-                <td style="text-align:center;">Low</td>
-                <td style="text-align:center;">Informational</td>
+                <td >Critical</td>
+                <td >High</td>
+                <td >Medium</td>
+                <td >Low</td>
+                <td >Informational</td>
             </tr>
         </table>
 
-        <table>
+        <table class="finding-summary-table">
             <tr>
                 <th>Finding ID</th>
                 <th>Finding Name</th>
                 <th>Severity</th>
                 <th>Status</th>
             </tr>
+            {% for finding in pt.findings %}
             <tr>
-                <td>Penetration Test Type</td>
-                <td>Critical</td>
-                <td>Select Status</td>
+                <td>{{ finding.finding_id }}</td>
+                <td>{{ finding.finding_name }}</td>
+                <td class="bg-{{ finding.severity | lower }}">{{ finding.severity }}</td>
                 <td></td>
             </tr>
-            <tr>
-                <td>High</td>
-                <td>Select Status</td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Medium</td>
-                <td>Select Status</td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Low</td>
-                <td>Select Status</td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Informational</td>
-                <td>Select Status</td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td colspan="4">{% for finding in pt.findings %}{{ finding.finding_id }}{% endfor %}</td>
-            </tr>
+            {% endfor %}
         </table>
         <div class="footer">9</div>
     </div>
@@ -262,7 +237,7 @@
         <div class="header">Technical Findings</div>
         <h2>Technical Findings</h2>
         <h3>Penetration Test Type</h3>
-        <h3 class="bg-{{ finding.severity | lower }}" style="padding: 6pt; color: white !important;">{{ finding.finding_id }}: {{ finding.finding_name }}</h3>
+        <h3 class="bg-{{ finding.severity | lower }} finding-header">{{ finding.finding_id }}: {{ finding.finding_name }}</h3>
 
         <table class="finding-table">
             <tr>
