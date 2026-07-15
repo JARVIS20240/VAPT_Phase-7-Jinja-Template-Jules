@@ -130,9 +130,7 @@
         <ul>
             <li>Penetration Test Type</li>
             <li>Penetration Test Type</li>
-            {% for excl in pt.scope_exclusions[2:] %}
-            <li>{{ excl }}</li>
-            {% endfor %}
+            {% for excl in pt.scope_exclusions[2:] %}<li>{{ excl }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
         </ul>
         <p>All testing activities not explicitly excluded above were considered authorized within the agreed assessment scope.</p>
 
@@ -141,9 +139,7 @@
         <ul>
             <li>Penetration Test Type</li>
             <li>Penetration Test Type</li>
-            {% for allow in pt.client_allowances[2:] %}
-            <li>{{ allow }}</li>
-            {% endfor %}
+            {% for allow in pt.client_allowances[2:] %}<li>{{ allow }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
         </ul>
         <div class="footer">6</div>
     </div>
@@ -165,18 +161,14 @@
             <li>Penetration Test Type</li>
             <li>Penetration Test Type</li>
             <li>Penetration Test Type</li>
-            {% for act in pt.testing_activities[3:] %}
-            <li>{{ act }}</li>
-            {% endfor %}
+            {% for act in pt.testing_activities[3:] %}<li>{{ act }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
         </ul>
         <p>During the assessment, CSU identified security weaknesses related to:</p>
         <ul>
             <li>Penetration Test Type</li>
             <li>Penetration Test Type</li>
             <li>Penetration Test Type</li>
-            {% for cat in pt.finding_categories[3:] %}
-            <li>{{ cat }}</li>
-            {% endfor %}
+            {% for cat in pt.finding_categories[3:] %}<li>{{ cat }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
         </ul>
         <p>Where permitted within scope, successful exploitation demonstrated the potential impact of identified vulnerabilities, including Penetration Test Type.</p>
         <p>Additional observations identified during testing included:</p>
