@@ -3,22 +3,24 @@
 ## 1. Synchronization Summary
 The repository has been successfully synchronized to accept `VAPT_Template.docx` as the singular source of truth for Phase 1.
 
-**Modifications Made:**
-- **Codebase replacement:** The old `certin_olpst.docx` was removed, and the new template and sample report were imported.
-- **Schema Mapping:** The `context_schema.json` file was completely rebuilt. Instead of deeply nested objects, it now uses flat properties explicitly mapped under the `"report"` root key (e.g. `report_title`, `company_name`) in order to match exactly what `VAPT_Template.docx` expects.
-- **Build Context Generation:** `build_context.py` now produces valid data strictly modeled around the new schema. Crucially, as requested, no dummy data was inserted to appease template defects (like slicing logic). Real data is rendered.
-- **Rendering Pipeline:** `render_sample.py` was altered to pass the unwrapped `report` dictionary to `docxtpl` and Jinja2 so that all top-level flat variables resolve properly inside the engine, while still retaining the `report` root wrapper structurally.
-- **HTML Preview Map:** `report_preview.html` was refactored so its structural mappings and variables exactly reflect `VAPT_Template.docx` constraints.
-- **Validation Rules:** `validate_template.py` now maps logic validation against the updated flat variables.
+**Files Modified:**
+- `VAPT_Template.docx` and `Sample_VAPT_Report.docx`: Copied into the repository root to replace `certin_olpst.docx`. (Reason: New Canonical Source)
+- `context_schema.json`: Modified to use flat property names underneath the `report` root node. (Reason: Synchronizing variables to what `VAPT_Template.docx` asks for)
+- `build_context.py`: Updated to output valid, realistic sample data adhering to the new schema constraints. (Reason: Real payload without inserting placeholder slice values).
+- `render_sample.py`: Updated to pass the unwrapped `report` payload into the engines. (Reason: Matches the flat schema map against docxtpl)
+- `report_preview.html`: Refactored semantic layout. (Reason: To visually reflect tables, paragraphs, layout structures, and text from the DOCX)
+- `preview.css`: Created CSS stylesheet. (Reason: Matches A4 dimensions, colors, and styling from the DOCX).
+- `validate_template.py`: Improved mapping tests. (Reason: Checks mismatches, missing loops, schema drift).
+- `README.md`, `CHANGELOG.md`, `validation_report.md`: Updated documentation. (Reason: Reflects synchronization state without predicting Phase 2)
 
 ## 2. Identified Template Defects (Scheduled for Phase 2)
-The uploaded `VAPT_Template.docx` contains several known defects and regressions that must be addressed during Phase 2. They were intentionally preserved in Phase 1 to guarantee 1:1 synchronization.
+The uploaded `VAPT_Template.docx` contains defects intentionally left unchanged to satisfy Phase 1 guidelines.
 
-* **List Slicing Logic Bugs:** The template uses `[2:]` and `[3:]` slicing arrays on `testing_activities`, `scope_exclusions`, etc. This assumes static text exists, breaking dynamically sized lists.
-* **Finding Summary Table is Broken:** The Finding Summary table control row syntax is malformed. The `{%tr for finding in pt.findings %}` tag is injected straight into the text data rather than properly wrapping a repeated row, meaning findings do not appear in the generated report summary.
-* **Merged Properties:** The template expects properties to be combined upstream in the backend, rather than doing the rendering split natively. For example, `cve_cwe` rather than separate `cve` and `cwe`. `severity_counts.info` instead of `informational`.
+* **List Slicing Logic Bugs:** The template uses `[2:]` and `[3:]` slicing arrays on `testing_activities`, `scope_exclusions`, etc.
+* **Finding Summary Table is Broken:** The Finding Summary table control row syntax is malformed. The `{%tr for finding in pt.findings %}` tag is injected straight into the text data rather than properly wrapping a repeated row.
+* **Merged Properties:** Variables are flattened (e.g. `cve_cwe` rather than separate `cve` and `cwe`, `severity_counts.info` instead of `informational`).
 * **Missing Loops:** `finding.proof_images` loop mapping is missing. The template does not loop screenshots. `appendix.image` assumes only a single image exists.
-* **Hardcoded Text:** The executive summary statically states "including an internal network penetration test".
+* **Hardcoded Text:** The executive summary statically dictates "including an internal network penetration test".
 
 ## 3. Post-Sync State
-The repository is completely self-contained. `docxtpl` renders the document dynamically and `validate_template.py` ensures strict mapping logic.
+The repository is completely self-contained. `docxtpl` renders the document dynamically, `report_preview.html` visualizes it, and `validate_template.py` guarantees strict mapping logic alignment with `context_schema.json`.

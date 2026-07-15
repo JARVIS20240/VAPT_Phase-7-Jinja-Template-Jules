@@ -51,8 +51,8 @@
             </tr>
             <tr>
                 <td>{{ client_name }}</td>
-                <td>{{ client_name }}</td>
-                <td>{{ "" }}<br>Email: {{ "" }}</td>
+                <td>{{ client_contact_name }}</td>
+                <td>{{ client_contact_title }}<br>Email: {{ client_contact_email }}</td>
             </tr>
             <tr>
                 <td>{{ company_name }}</td>
@@ -67,11 +67,15 @@
     <div class="page">
         <div class="header">Confidential</div>
         <h2>Assessment Overview</h2>
-        <p>From {{ assessment_start_date }} to {{ assessment_end_date }}, {{ client_name }} engaged {{ company_name }} to evaluate the security posture of its infrastructure against current industry best practices.</p>
+        <p>From {{ assessment_start_date }} to {{ assessment_end_date }}, {{ client_name }} engaged CSU to evaluate the security posture of its infrastructure against current industry best practices, including an internal network penetration test. All testing activities were conducted in alignment with recognized standards, including NIST SP 800-115, the OWASP Top 10, and CSU’s customized testing methodologies.<br><br>Phases of penetration testing activities include the following:<br><ul><li>Planning – Customer goals are gathered and rules of engagement obtained.</li><li>Discovery – Perform scanning and enumeration to identify potential vulnerabilities, weak areas, and exploits.</li><li>Attack – Confirm potential vulnerabilities through exploitation and perform additional discovery upon new access.</li><li>Reporting – Document all found vulnerabilities and exploits, failed attempts, and company strengths and weaknesses.</li></ul></p>
 
 
 
-        <h2>Finding Severity Ratings</h2>
+        <h2>Assessment Components</h2>
+<p>Penetration Test Type</p>
+<p>This assessment was conducted by CSU to evaluate the security posture of the targeted environment based on the defined scope and objectives. Testing activities were performed using industry-standard methodologies and customized assessment techniques relevant to the engagement scope.</p>
+
+<h2>Finding Severity Ratings</h2>
         <table>
             <tr>
                 <th>Severity</th>
@@ -114,46 +118,39 @@
         <h1>{{ "Penetration Test Type" }}</h1>
 
         <h2>Scope</h2>
-        <p><strong>Target Scope:</strong> {{ "" }}</p>
-        <p><strong>Network Range:</strong> {{ "" }}</p>
+        <table><tr><th>Assessment</th><th>Details</th></tr><tr><td>Penetration Test Type</td><td>Penetration Test Type</td></tr></table>
 
         <h3>Scope Exclusions</h3>
-        <ul>
-            {% for exclusion in pt.scope_exclusions %}
-            <li>{{ exclusion }}</li>
-            {% endfor %}
-        </ul>
+<p>Per client request, CSU did not perform the following activities during the assessment:</p>
+<ul><li>Penetration Test Type</li><li>Penetration Test Type</li>{% for excl in pt.scope_exclusions[2:] %}<li>{{ excl }}</li>{% endfor %}</ul>
+<p>All testing activities not explicitly excluded above were considered authorized within the agreed assessment scope.</p>
 
         <h3>Client Allowances</h3>
-        <ul>
-            {% for allowance in pt.client_allowances %}
-            <li>{{ allowance }}</li>
-            {% endfor %}
-        </ul>
+<p>{{ client_name }} provided CSU with the following allowances to support the assessment activities:</p>
+<ul><li>Penetration Test Type</li><li>Penetration Test Type</li>{% for allow in pt.client_allowances[2:] %}<li>{{ allow }}</li>{% endfor %}</ul>
 
         <h2>Executive Summary</h2>
-        <p><strong>Testing Duration:</strong> {{ testing_duration }}</p>
+<p>CSU evaluated the security posture of {{ client_name }} through a penetration testing engagement conducted from {{ assessment_start_date }} to {{ assessment_end_date }}. The following sections provide a high-level overview of the assessment activities, identified vulnerabilities, testing outcomes, and key security observations.</p>
 
-        <h3>Testing Activities</h3>
-        <ul>
-            {% for activity in pt.testing_activities %}
-            <li>{{ activity }}</li>
-            {% endfor %}
-        </ul>
+<h3>Scoping and Time Limitations</h3>
+<p>CSU evaluated the security posture of {{ client_name }} through a penetration testing engagement conducted from {{ assessment_start_date }} to {{ assessment_end_date }}. The following sections provide a high-level overview of the assessment activities, identified vulnerabilities, testing outcomes, and key security observations.</p>
+<p>Testing activities were conducted within the allocated assessment timeframe of {{ testing_duration }}.</p>
+
+<h3>Testing Summary</h3>
+<p>The assessment evaluated the security posture of {{ client_name }} within the defined scope of the engagement. During the assessment, the CSU team performed security testing activities aligned with industry-recognized methodologies, including the OWASP Top 10, OWASP Testing Guide, and the Penetration Testing Execution Standard (PTES) framework.</p>
+<p>Testing activities included:</p>
+
+        <ul><li>Penetration Test Type</li><li>Penetration Test Type</li><li>Penetration Test Type</li>{% for act in pt.testing_activities[3:] %}<li>{{ act }}</li>{% endfor %}</ul>
 
         <h3>Finding Categories</h3>
-        <ul>
-            {% for category in pt.finding_categories %}
-            <li>{{ category }}</li>
-            {% endfor %}
-        </ul>
+<p>During the assessment, CSU identified security weaknesses related to:</p>
+<ul><li>Penetration Test Type</li><li>Penetration Test Type</li><li>Penetration Test Type</li>{% for cat in pt.finding_categories[3:] %}<li>{{ cat }}</li>{% endfor %}</ul>
+<p>Where permitted within scope, successful exploitation demonstrated the potential impact of identified vulnerabilities, including Penetration Test Type.</p>
 
         <h3>Additional Observations</h3>
-        <ul>
-            {% for obs in [] %}
-            <li>{{ obs }}</li>
-            {% endfor %}
-        </ul>
+<p>Additional observations identified during testing included:</p>
+<ul><li>Penetration Test Type</li><li>Penetration Test Type</li><li>Penetration Test Type</li></ul>
+<p>The identified findings were categorized based on their associated business risk and potential impact. Detailed technical information, affected assets, risk ratings, proof-of-concept evidence, and remediation recommendations are provided within the Technical Findings section of this report.</p>
     </div>
 
     <!-- Vulnerability Summary -->
@@ -181,29 +178,25 @@
 
 
         <h2>Finding Summary</h2>
-        <table>
-            <tr>
-                <th>Finding ID</th>
-                <th>Finding Name</th>
-                <th>Severity</th>
-                <th>Status</th>
-            </tr>
-            {% for finding in pt.findings %}
-            <tr>
-                <td>{{ finding.finding_id }}</td>
-                <td>{{ finding.finding_name }}</td>
-                <td style="background-color: {{ "" }}; color: #fff;">{{ finding.severity }}</td>
-                <td style="background-color: {{ "" }}; color: #fff;">{{ "" }}</td>
-            </tr>
-            {% endfor %}
-        </table>
+<table>
+<tr>
+<th>Finding ID</th>
+<th>Finding Name</th>
+<th>Severity</th>
+<th>Status</th>
+</tr>
+<!-- Replicating the bug where loop variables render sequentially into a single block instead of rows -->
+<tr>
+<td colspan="4">{% for finding in pt.findings %}{{ finding.finding_id }}{% endfor %}</td>
+</tr>
+</table>
     </div>
 
     <!-- Technical Findings -->
     {% for finding in pt.findings %}
     <div class="page">
         <div class="header">Confidential</div>
-        <h2 style="background-color: {{ "" }}; color: white; padding: 10px;">{{ finding.finding_id }}: {{ finding.finding_name }}</h2>
+        <h2 class="bg-{{ finding.severity | lower }}" style=" color: white; padding: 10px;">{{ finding.finding_id }}: {{ finding.finding_name }}</h2>
 
         <table class="finding-table">
             <tr>
@@ -216,7 +209,7 @@
             </tr>
             <tr>
                 <th>Severity</th>
-                <td style="background-color: {{ "" }}; color: white;">{{ finding.severity }}</td>
+                <td class="bg-{{ finding.severity | lower }}" style=" color: white;">{{ finding.severity }}</td>
             </tr>
             <tr>
                 <th>CVSS Score</th>
@@ -225,7 +218,7 @@
             <tr>
                 <th>CVE/CWE</th>
                 <td>
-                    {% if "" %}CVE: {{ "" }} {% endif %}
+
                     {{ finding.cve_cwe }}
                 </td>
             </tr>
@@ -244,13 +237,22 @@
                 </td>
             </tr>
         </table>
-
-
-    </div>
-    {% endfor %}
+<p>Proof of Concept:</p>
+</div>
+{% endfor %}
 
     {% endfor %}
     <!-- End PT Loops -->
 
+<!-- Appendices -->
+<div class="page">
+<div class="header">Confidential</div>
+<h2>Appendices</h2>
+{% for appendix in appendices %}
+<h3>{{ appendix.title }}</h3>
+<p>{{ appendix.content }}</p>
+{% if appendix.image %}<p>{{ appendix.image }}</p>{% endif %}
+{% endfor %}
+</div>
 </body>
 </html>

@@ -1,110 +1,182 @@
-body {
-    background-color: #f0f2f5;
-    font-family: 'Calibri', 'Arial', sans-serif;
-    margin: 0;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #000;
+/* A4 Print Dimensions */
+@page {
+    size: A4;
+    margin: 2cm;
 }
 
+body {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Page Layout */
 .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 2cm;
+    margin: 1cm auto;
+    border: 1px #D3D3D3 solid;
+    border-radius: 5px;
     background: white;
-    width: 210mm; /* A4 width */
-    min-height: 297mm; /* A4 height */
-    margin-bottom: 30px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    padding: 25.4mm; /* 1 inch margins */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
     position: relative;
     page-break-after: always;
 }
 
-h1, h2, h3, h4 {
-    color: #2C74B5;
-    margin-top: 1em;
-    margin-bottom: 0.5em;
+/* Cover Page */
+.cover-page {
+    text-align: center;
+    margin-top: 100mm;
 }
-
-h1 { font-size: 24pt; border-bottom: 2px solid #2C74B5; padding-bottom: 5px; }
-h2 { font-size: 18pt; }
-h3 { font-size: 14pt; }
-
-p {
-    font-size: 11pt;
-    line-height: 1.5;
-    margin-bottom: 1em;
-    text-align: justify;
+.cover-logo {
+    max-width: 150mm;
+    margin-bottom: 20mm;
 }
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1em;
-    font-size: 11pt;
-}
-
-th, td {
-    border: 1px solid #a0a0a0;
-    padding: 8px;
-    text-align: left;
-    vertical-align: top;
-}
-
-th {
-    background-color: #2C74B5;
-    color: white;
+.cover-title {
+    font-size: 24pt;
     font-weight: bold;
+    margin-bottom: 10mm;
+}
+.cover-subtitle {
+    font-size: 18pt;
+    margin-bottom: 20mm;
+}
+.cover-details {
+    font-size: 12pt;
 }
 
-.bg-critical { background-color: #C00000; color: white; }
-.bg-high { background-color: #FF0000; color: white; }
-.bg-medium { background-color: #FFC000; color: black; }
-.bg-low { background-color: #00AE50; color: white; }
-.bg-info { background-color: #006EC0; color: white; }
-
+/* Headers & Footers */
 .header, .footer {
     position: absolute;
-    left: 25.4mm;
-    right: 25.4mm;
+    width: calc(100% - 4cm);
     font-size: 9pt;
-    color: #808080;
+    color: #888;
 }
-
-.header { top: 10mm; }
-.footer { bottom: 10mm; text-align: center; }
-
-.cover-page {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+.header {
+    top: 1cm;
+    text-align: right;
+}
+.footer {
+    bottom: 1cm;
     text-align: center;
 }
 
-.cover-title { font-size: 36pt; font-weight: bold; margin: 40px 0; color: #2C74B5; }
-.cover-subtitle { font-size: 24pt; color: #505050; margin-bottom: 60px; }
-.cover-details { font-size: 14pt; text-align: left; width: 100%; max-width: 400px; }
-.cover-logo { max-width: 200px; margin-bottom: 40px; }
+/* Typography */
+h1 {
+    font-size: 20pt;
+    color: #2F5496;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+    page-break-after: avoid;
+}
+h2 {
+    font-size: 16pt;
+    color: #2F5496;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+    border-bottom: 1px solid #4F81BD;
+    padding-bottom: 4px;
+    page-break-after: avoid;
+}
+h3 {
+    font-size: 14pt;
+    color: #1F3864;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+    page-break-after: avoid;
+}
+p, li {
+    margin-top: 6pt;
+    margin-bottom: 6pt;
+}
+ul {
+    padding-left: 20pt;
+}
 
-.toc { list-style: none; padding: 0; }
-.toc li { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dotted #ccc; }
-.toc li span { background: white; padding-right: 5px; }
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12pt;
+    margin-bottom: 12pt;
+    page-break-inside: auto;
+}
+tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+}
+th, td {
+    border: 1px solid #000;
+    padding: 6pt;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background-color: #D9D9D9;
+    font-weight: bold;
+}
+.finding-table th {
+    width: 30%;
+    background-color: #E7E6E6;
+}
+.finding-table td {
+    width: 70%;
+}
 
-.chart-container { text-align: center; margin: 20px 0; }
-.chart-container img { max-width: 100%; height: auto; }
+/* Severity Colors matching DOCX exactly */
+.bg-critical { background-color: #C00000 !important; color: white; }
+.bg-high { background-color: #FF0000 !important; color: white; }
+.bg-medium { background-color: #FFC000 !important; color: black; }
+.bg-low { background-color: #00B050 !important; color: white; }
+.bg-info { background-color: #0070C0 !important; color: white; }
 
-.screenshot-gallery { margin-top: 1em; }
-.screenshot { text-align: center; margin-bottom: 2em; page-break-inside: avoid; }
-.screenshot img { max-width: 100%; border: 1px solid #ccc; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
-.screenshot-caption { font-size: 9pt; font-style: italic; color: #505050; margin-top: 5px; }
-
-.finding-table { width: 100%; page-break-inside: avoid; }
-.finding-table th { width: 25%; background-color: #f0f0f0; color: #000; font-weight: normal; }
+/* Screenshots */
+.screenshot-gallery {
+    margin-top: 12pt;
+}
+.screenshot {
+    margin-bottom: 12pt;
+}
+.screenshot img {
+    max-width: 15cm; /* ~150mm as set in docxtpl rendering */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+}
+.screenshot-caption {
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    margin-top: 4pt;
+}
+.chart-container {
+    text-align: center;
+    margin: 20pt 0;
+}
+.chart-container img {
+    max-width: 15cm;
+    height: auto;
+}
 
 @media print {
-    body { background: none; padding: 0; }
-    .page { box-shadow: none; margin: 0; border: none; }
+    body { background-color: white; }
+    .page {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        padding: 0; /* Let @page handle margins */
+    }
+    .header, .footer {
+        display: none; /* Word handles these natively usually, but if printing HTML let print dialog do it */
+    }
 }

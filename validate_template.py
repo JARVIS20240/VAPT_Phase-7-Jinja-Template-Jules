@@ -15,7 +15,7 @@ def validate_docx(docx_path):
     text_content = re.sub(r'<[^>]+>', '', xml_content)
 
     static_placeholders = [
-        "[Client Name]", "[Assessment Start Date]"
+        "[Client Name]", "[Assessment Start Date]", "DEMO CORP"
     ]
 
     for p in static_placeholders:
@@ -29,7 +29,8 @@ def validate_docx(docx_path):
     endfor_count = len(re.findall(r'\{%\s*endfor\b', clean_jinja))
 
     if for_count != endfor_count:
-        print(f"WARNING: Mismatched loop tags in raw XML! Found {for_count} 'for' tags and {endfor_count} 'endfor' tags.")
+        print(f"ERROR: Mismatched loop tags in raw XML! Found {for_count} 'for' tags and {endfor_count} 'endfor' tags.")
+        return False
     else:
         print("SUCCESS: Found matching number of 'for' and 'endfor' tags.")
 
@@ -55,9 +56,9 @@ def validate_docx(docx_path):
                 non_report_vars.append(v)
 
     if non_report_vars:
-        print(f"WARNING: Found unexpected root variables not matching schema: {non_report_vars}")
+        print(f"WARNING: Found unexpected variables not mapped in schema or local loops: {non_report_vars}")
     else:
-        print("SUCCESS: All root variables match expected schema or local loop contexts.")
+        print("SUCCESS: All template variables properly map to schema keys and loop instances.")
 
     print("Validation completed.")
     return True

@@ -178,6 +178,18 @@
               "content"
             ]
           }
+        },
+        "report_date_day": {
+          "type": "string"
+        },
+        "client_contact_name": {
+          "type": "string"
+        },
+        "client_contact_title": {
+          "type": "string"
+        },
+        "client_contact_email": {
+          "type": "string"
         }
       },
       "required": [
@@ -195,7 +207,11 @@
         "assessment_end_date",
         "testing_duration",
         "penetration_tests",
-        "appendices"
+        "appendices",
+        "report_date_day",
+        "client_contact_name",
+        "client_contact_title",
+        "client_contact_email"
       ]
     }
   },
