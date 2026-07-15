@@ -1,110 +1,217 @@
-body {
-    background-color: #f0f2f5;
-    font-family: 'Calibri', 'Arial', sans-serif;
-    margin: 0;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #000;
+/* A4 Print Dimensions & Base Typography */
+@page {
+    size: A4;
+    margin: 2cm;
 }
 
+body {
+    font-family: 'Calibri', 'Arial', sans-serif;
+    font-size: 11pt;
+    line-height: 1.15;
+    color: #000;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Page Container simulating a DOCX page */
 .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 2.54cm; /* Standard Word margins ~ 1 inch */
+    margin: 1cm auto;
+    border: 1px #D3D3D3 solid;
+    border-radius: 3px;
     background: white;
-    width: 210mm; /* A4 width */
-    min-height: 297mm; /* A4 height */
-    margin-bottom: 30px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    padding: 25.4mm; /* 1 inch margins */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
     position: relative;
     page-break-after: always;
 }
 
-h1, h2, h3, h4 {
-    color: #2C74B5;
-    margin-top: 1em;
-    margin-bottom: 0.5em;
+/* Headers & Footers */
+.header, .footer {
+    position: absolute;
+    width: calc(100% - 5.08cm);
+    font-size: 11pt;
+    font-family: 'Calibri', sans-serif;
+    color: #000;
+}
+.header {
+    top: 1.25cm;
+    text-align: right;
+    font-weight: bold;
+}
+.footer {
+    bottom: 1.25cm;
+    text-align: right;
 }
 
-h1 { font-size: 24pt; border-bottom: 2px solid #2C74B5; padding-bottom: 5px; }
-h2 { font-size: 18pt; }
-h3 { font-size: 14pt; }
-
-p {
+/* Cover Page */
+.cover-page {
+    text-align: left;
+    margin-top: 50mm;
+}
+.cover-logo {
+    max-width: 150mm;
+    margin-bottom: 20mm;
+}
+.cover-title {
+    font-size: 28pt;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 12pt;
+}
+.cover-subtitle {
+    font-size: 16pt;
+    margin-bottom: 24pt;
+    color: #000;
+}
+.cover-details {
     font-size: 11pt;
     line-height: 1.5;
-    margin-bottom: 1em;
+}
+
+/* Typography Hierarchy matching Word defaults */
+h1 {
+    font-size: 24pt;
+    color: #2F5496; /* Word Heading 1 Blue */
+    margin-top: 12pt;
+    margin-bottom: 0pt;
+    font-weight: normal;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+h2 {
+    font-size: 16pt;
+    color: #2F5496; /* Word Heading 2 Blue */
+    margin-top: 2pt;
+    margin-bottom: 0pt;
+    font-weight: normal;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+h3 {
+    font-size: 14pt;
+    color: #1F3765; /* Word Heading 3 Blue */
+    margin-top: 2pt;
+    margin-bottom: 0pt;
+    font-weight: normal;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+p {
+    margin-top: 0pt;
+    margin-bottom: 8pt;
+    text-align: justify;
+}
+ul {
+    margin-top: 0pt;
+    margin-bottom: 8pt;
+    padding-left: 36pt; /* Word standard indent */
+}
+li {
+    margin-bottom: 4pt;
     text-align: justify;
 }
 
+/* Base Tables */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1em;
-    font-size: 11pt;
+    margin-top: 6pt;
+    margin-bottom: 12pt;
+    page-break-inside: auto;
 }
-
+tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+}
 th, td {
-    border: 1px solid #a0a0a0;
-    padding: 8px;
+    border: 1pt solid #000;
+    padding: 4pt 5.4pt; /* Word default cell margin */
     text-align: left;
     vertical-align: top;
+    font-size: 11pt;
 }
-
 th {
-    background-color: #2C74B5;
-    color: white;
+    background-color: #D9D9D9;
     font-weight: bold;
 }
 
-.bg-critical { background-color: #C00000; color: white; }
-.bg-high { background-color: #FF0000; color: white; }
-.bg-medium { background-color: #FFC000; color: black; }
-.bg-low { background-color: #00AE50; color: white; }
-.bg-info { background-color: #006EC0; color: white; }
-
-.header, .footer {
-    position: absolute;
-    left: 25.4mm;
-    right: 25.4mm;
-    font-size: 9pt;
-    color: #808080;
+/* Semantic Tables */
+.contact-table th, .contact-table td {
+    border: 1pt solid #000;
 }
 
-.header { top: 10mm; }
-.footer { bottom: 10mm; text-align: center; }
-
-.cover-page {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+.severity-table td {
     text-align: center;
+    vertical-align: middle;
 }
 
-.cover-title { font-size: 36pt; font-weight: bold; margin: 40px 0; color: #2C74B5; }
-.cover-subtitle { font-size: 24pt; color: #505050; margin-bottom: 60px; }
-.cover-details { font-size: 14pt; text-align: left; width: 100%; max-width: 400px; }
-.cover-logo { max-width: 200px; margin-bottom: 40px; }
+.finding-summary-table td, .finding-summary-table th {
+    border: 1pt solid #000;
+}
 
-.toc { list-style: none; padding: 0; }
-.toc li { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dotted #ccc; }
-.toc li span { background: white; padding-right: 5px; }
+.finding-table th {
+    width: 30%;
+    background-color: #D9D9D9; /* Matching exact Word shading for finding rows */
+    font-weight: bold;
+}
+.finding-table td {
+    width: 70%;
+}
 
-.chart-container { text-align: center; margin: 20px 0; }
-.chart-container img { max-width: 100%; height: auto; }
+.scope-table th, .scope-table td {
+    border: 1pt solid #000;
+}
 
-.screenshot-gallery { margin-top: 1em; }
-.screenshot { text-align: center; margin-bottom: 2em; page-break-inside: avoid; }
-.screenshot img { max-width: 100%; border: 1px solid #ccc; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
-.screenshot-caption { font-size: 9pt; font-style: italic; color: #505050; margin-top: 5px; }
+/* Finding Header Specific Styling */
+.finding-header {
+    padding: 6pt;
+    color: white !important;
+}
 
-.finding-table { width: 100%; page-break-inside: avoid; }
-.finding-table th { width: 25%; background-color: #f0f0f0; color: #000; font-weight: normal; }
+/* Severity Colors matching DOCX exactly */
+.bg-critical { background-color: #C00000 !important; color: white !important; }
+.bg-high { background-color: #FF0000 !important; color: white !important; }
+.bg-medium { background-color: #FFC000 !important; color: black !important; }
+.bg-low { background-color: #00B050 !important; color: white !important; }
+.bg-info { background-color: #0070C0 !important; color: white !important; } /* mapped to 'info' because JSON schema has 'info' */
+.bg-informational { background-color: #0070C0 !important; color: white !important; } /* mapped to 'informational' string from finding.severity */
 
+/* Screenshots */
+.screenshot-gallery {
+    margin-top: 12pt;
+}
+.screenshot {
+    margin-bottom: 12pt;
+}
+.screenshot img {
+    max-width: 15cm;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+.screenshot-caption {
+    text-align: center;
+    font-size: 10pt;
+    margin-top: 4pt;
+}
+
+/* Print Overrides */
 @media print {
-    body { background: none; padding: 0; }
-    .page { box-shadow: none; margin: 0; border: none; }
+    body { background-color: white; }
+    .page {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        padding: 0;
+    }
+    .header, .footer {
+        display: none;
+    }
 }
