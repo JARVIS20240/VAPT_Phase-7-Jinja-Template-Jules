@@ -39,7 +39,8 @@ def validate_docx(docx_path):
 
     locals = ['pt', 'finding', 'exclusion', 'allowance', 'activity', 'category', 'obs', 'ref', 'img', 'appendix', 'excl', 'allow', 'act', 'cat']
     report_vars = [
-        'company_name', 'report_title', 'report_date_month', 'report_date_year',
+        'company_name', 'report_title', 'report_date_month', 'report_date_year', 'report_date_day',
+        'client_contact_name', 'client_contact_title', 'client_contact_email',
         'project_code', 'report_version', 'client_name', 'lead_tester_name',
         'lead_tester_title', 'lead_tester_email', 'assessment_start_date',
         'assessment_end_date', 'testing_duration', 'penetration_tests', 'appendices'

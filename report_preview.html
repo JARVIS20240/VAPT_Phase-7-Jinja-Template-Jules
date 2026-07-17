@@ -56,7 +56,6 @@
         <div class="footer">3</div>
     </div>
 
-    {% for pt in penetration_tests %}
     <div class="page">
         <div class="header">Assessment Overview</div>
         <h2>Assessment Overview</h2>
@@ -70,7 +69,8 @@
         </ul>
 
         <h2>Assessment Components</h2>
-        <h3>Penetration Test Type</h3>
+        {% for pt in penetration_tests %}
+        <h3>{{ pt.type }}</h3>
         <p>This assessment was conducted by CSU to evaluate the security posture of the targeted environment based on the defined scope and objectives. Testing activities were performed using industry-standard methodologies and customized assessment techniques relevant to the engagement scope.</p>
 
         <h2>Finding Severity Ratings</h2>
@@ -120,26 +120,22 @@
                 <th>Details</th>
             </tr>
             <tr>
-                <td>Penetration Test Type</td>
-                <td>Penetration Test Type</td>
+                <td>{{ pt.type }}</td>
+                <td>{{ pt.scope_details }}</td>
             </tr>
         </table>
 
         <h3>Scope Exclusions</h3>
         <p>Per client request, CSU did not perform the following activities during the assessment:</p>
         <ul>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            {% for excl in pt.scope_exclusions[2:] %}<li>{{ excl }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
+            {% for exclusion in pt.scope_exclusions %}<li>{{ exclusion }}</li>{% endfor %}
         </ul>
         <p>All testing activities not explicitly excluded above were considered authorized within the agreed assessment scope.</p>
 
         <h3>Client Allowances</h3>
         <p>{{ client_name }} provided CSU with the following allowances to support the assessment activities:</p>
         <ul>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            {% for allow in pt.client_allowances[2:] %}<li>{{ allow }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
+            {% for allowance in pt.client_allowances %}<li>{{ allowance }}</li>{% endfor %}
         </ul>
         <div class="footer">6</div>
     </div>
@@ -158,24 +154,16 @@
         <p>The assessment evaluated the security posture of {{ client_name }} within the defined scope of the engagement. During the assessment, the CSU team performed security testing activities aligned with industry-recognized methodologies, including the OWASP Top 10, OWASP Testing Guide, and the Penetration Testing Execution Standard (PTES) framework.</p>
         <p>Testing activities included:</p>
         <ul>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            {% for act in pt.testing_activities[3:] %}<li>{{ act }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
+            {% for activity in pt.testing_activities %}<li>{{ activity }}</li>{% endfor %}
         </ul>
         <p>During the assessment, CSU identified security weaknesses related to:</p>
         <ul>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            {% for cat in pt.finding_categories[3:] %}<li>{{ cat }}{% if not loop.last %}<br>{% endif %}</li>{% endfor %}
+            {% for category in pt.finding_categories %}<li>{{ category }}</li>{% endfor %}
         </ul>
-        <p>Where permitted within scope, successful exploitation demonstrated the potential impact of identified vulnerabilities, including Penetration Test Type.</p>
+        <p>Where permitted within scope, successful exploitation demonstrated the potential impact of identified vulnerabilities, including {{ pt.potential_impact_examples }}.</p>
         <p>Additional observations identified during testing included:</p>
         <ul>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
-            <li>Penetration Test Type</li>
+            <li>{{ pt.type }}</li>
         </ul>
         <p>The identified findings were categorized based on their associated business risk and potential impact. Detailed technical information, affected assets, risk ratings, proof-of-concept evidence, and remediation recommendations are provided within the Technical Findings section of this report.</p>
         <div class="footer">7</div>
@@ -186,21 +174,21 @@
         <div class="header">Vulnerability Summary & Report Card</div>
         <h2>Vulnerability Summary & Report Card</h2>
         <p>The following tables illustrate the vulnerabilities found by impact and recommended remediations:</p>
-        <p>Penetration Test Type</p>
+        <p>{{ pt.type }}</p>
         <table class="severity-table">
             <tr>
                 <td class="bg-critical">{{ pt.severity_counts.critical }}</td>
-                <td class="bg-high" >{{ pt.severity_counts.high }}</td>
-                <td class="bg-medium" >{{ pt.severity_counts.medium }}</td>
-                <td class="bg-low" >{{ pt.severity_counts.low }}</td>
-                <td class="bg-informational" >{{ pt.severity_counts.info }}</td>
+                <td class="bg-high">{{ pt.severity_counts.high }}</td>
+                <td class="bg-medium">{{ pt.severity_counts.medium }}</td>
+                <td class="bg-low">{{ pt.severity_counts.low }}</td>
+                <td class="bg-informational">{{ pt.severity_counts.info }}</td>
             </tr>
             <tr>
-                <td >Critical</td>
-                <td >High</td>
-                <td >Medium</td>
-                <td >Low</td>
-                <td >Informational</td>
+                <td>Critical</td>
+                <td>High</td>
+                <td>Medium</td>
+                <td>Low</td>
+                <td>Informational</td>
             </tr>
         </table>
 
@@ -216,7 +204,7 @@
                 <td>{{ finding.finding_id }}</td>
                 <td>{{ finding.finding_name }}</td>
                 <td class="bg-{{ finding.severity | lower }}">{{ finding.severity }}</td>
-                <td></td>
+                <td>Select Status</td>
             </tr>
             {% endfor %}
         </table>
@@ -228,7 +216,7 @@
     <div class="page">
         <div class="header">Technical Findings</div>
         <h2>Technical Findings</h2>
-        <h3>Penetration Test Type</h3>
+        <h3>{{ pt.type }}</h3>
         <h3 class="bg-{{ finding.severity | lower }} finding-header">{{ finding.finding_id }}: {{ finding.finding_name }}</h3>
 
         <table class="finding-table">

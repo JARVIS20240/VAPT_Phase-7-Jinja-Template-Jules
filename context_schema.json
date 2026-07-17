@@ -146,6 +146,18 @@
                     "references"
                   ]
                 }
+              },
+              "type": {
+                "type": "string"
+              },
+              "scope_details": {
+                "type": "string"
+              },
+              "potential_impact_examples": {
+                "type": "string"
+              },
+              "severity_chart": {
+                "type": "string"
               }
             },
             "required": [
@@ -154,7 +166,11 @@
               "testing_activities",
               "finding_categories",
               "severity_counts",
-              "findings"
+              "findings",
+              "type",
+              "scope_details",
+              "potential_impact_examples",
+              "severity_chart"
             ]
           }
         },

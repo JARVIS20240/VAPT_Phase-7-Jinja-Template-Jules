@@ -24,6 +24,9 @@ def get_sample_context():
             "testing_duration": "14 Days",
             "penetration_tests": [
                 {
+                    "type": "Internal Network PT",
+                    "scope_details": "Internal corporate network, employee subnets, server VLANs.",
+                    "potential_impact_examples": "unauthorized access, privilege escalation, and data exfiltration",
                     "scope_exclusions": [
                         "Production database cluster (10.0.50.x)",
                         "Mainframe system"
