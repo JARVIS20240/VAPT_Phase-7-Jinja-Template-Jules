@@ -146,6 +146,12 @@
                     "references"
                   ]
                 }
+              },
+              "type": {
+                "type": "string"
+              },
+              "scope_details": {
+                "type": "string"
               }
             },
             "required": [
@@ -154,7 +160,9 @@
               "testing_activities",
               "finding_categories",
               "severity_counts",
-              "findings"
+              "findings",
+              "type",
+              "scope_details"
             ]
           }
         },
