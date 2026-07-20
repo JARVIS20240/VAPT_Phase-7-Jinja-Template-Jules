@@ -160,7 +160,7 @@
         <ul>
             {% for category in pt.finding_categories %}<li>{{ category }}</li>{% endfor %}
         </ul>
-        <p>Where permitted within scope, successful exploitation demonstrated the potential impact of identified vulnerabilities, including {{ pt.potential_impact_examples }}.</p>
+        <p>Where permitted within scope, successful exploitation demonstrated the potential impact of identified vulnerabilities, including {{ pt.type }}.</p>
         <p>Additional observations identified during testing included:</p>
         <ul>
             <li>{{ pt.type }}</li>
@@ -204,7 +204,7 @@
                 <td>{{ finding.finding_id }}</td>
                 <td>{{ finding.finding_name }}</td>
                 <td class="bg-{{ finding.severity | lower }}">{{ finding.severity }}</td>
-                <td>Select Status</td>
+                <td></td>
             </tr>
             {% endfor %}
         </table>

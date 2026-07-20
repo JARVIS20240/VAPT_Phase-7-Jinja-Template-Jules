@@ -26,7 +26,6 @@ def get_sample_context():
                 {
                     "type": "Internal Network PT",
                     "scope_details": "Internal corporate network, employee subnets, server VLANs.",
-                    "potential_impact_examples": "unauthorized access, privilege escalation, and data exfiltration",
                     "scope_exclusions": [
                         "Production database cluster (10.0.50.x)",
                         "Mainframe system"

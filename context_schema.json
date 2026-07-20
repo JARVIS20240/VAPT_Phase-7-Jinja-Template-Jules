@@ -152,12 +152,6 @@
               },
               "scope_details": {
                 "type": "string"
-              },
-              "potential_impact_examples": {
-                "type": "string"
-              },
-              "severity_chart": {
-                "type": "string"
               }
             },
             "required": [
@@ -168,9 +162,7 @@
               "severity_counts",
               "findings",
               "type",
-              "scope_details",
-              "potential_impact_examples",
-              "severity_chart"
+              "scope_details"
             ]
           }
         },
